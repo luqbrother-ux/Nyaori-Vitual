@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyaori Virtual 💗</title>
-
 <style>
 * { box-sizing: border-box; }
 
@@ -29,84 +28,32 @@ body {
   border-radius: 25px;
   background: #ffffffdf;
   box-shadow: 0 10px 35px #d69acb66;
-  border: 2px solid white;
 }
 
-h1 { color: #e477b4; margin: 5px; }
-
-.subtitle { color: #b17a9f; }
+h1 { color: #e477b4; }
 
 .stage {
-  position: relative;
   height: 390px;
-  margin: 12px 0;
-  overflow: hidden;
+  margin: 15px 0;
   border-radius: 20px;
   background: radial-gradient(#fff,#ffe8f5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 .character {
-  height: 100%;
   width: 100%;
+  height: 100%;
   object-fit: contain;
   animation: float 3s ease-in-out infinite;
-  filter: drop-shadow(0 8px 10px #d88bb955);
-  transition: transform .35s, filter .35s;
+  transition: opacity .2s;
 }
 
 @keyframes float {
   0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-11px); }
-}
-
-.stage.happy .character {
-  animation: happy 0.55s ease-in-out 2;
-}
-
-@keyframes happy {
-  0%,100% { transform: translateY(0) scale(1); }
-  50% { transform: translateY(-16px) scale(1.04); }
-}
-
-.stage.shy .character {
-  animation: shy 0.7s ease-in-out 2;
-}
-
-@keyframes shy {
-  0%,100% { transform: translateX(0) rotate(0); }
-  25% { transform: translateX(-7px) rotate(-2deg); }
-  75% { transform: translateX(7px) rotate(2deg); }
-}
-
-.stage.sad .character {
-  animation: sad 1.2s ease-in-out 1;
-}
-
-@keyframes sad {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(12px); }
-}
-
-.stage.love .character {
-  animation: love .7s ease-in-out 2;
-}
-
-@keyframes love {
-  0%,100% { transform: scale(1); }
-  50% { transform: scale(1.07); }
-}
-
-.reaction {
-  position: absolute;
-  top: 12px;
-  right: 15px;
-  font-size: 35px;
-  animation: pop .5s ease;
-}
-
-@keyframes pop {
-  from { transform: scale(0); opacity: 0; }
-  to { transform: scale(1); opacity: 1; }
+  50% { transform: translateY(-9px); }
 }
 
 .dialogue {
@@ -143,98 +90,98 @@ footer {
 
 <body>
 <div class="container">
-
   <h1>💗 Nyaori Virtual 💗</h1>
-  <div class="subtitle">Your little virtual companion</div>
+  <p>Your little virtual companion</p>
 
-  <div class="stage" id="stage">
-    <img
-      id="nyaori"
-      class="character"
-      src="Nyaori%E2%80%99s%20Kawaii%20Pink%20Cat%20Den.png"
-      alt="Nyaori"
-    >
-    <div class="reaction" id="reaction">💗</div>
+  <div class="stage">
+    <img id="nyaori" class="character"
+      src="nyaori-happy.png" alt="Nyaori">
   </div>
 
   <div class="dialogue" id="dialogue">
-    Hai Abang! Nyaori ada di sini~ 💗😻
+    Hai Abang! Nyaori gembira Abang datang! 💗😻
   </div>
 
-  <div>
-    <button onclick="talk('hello')">👋 Hello</button>
-    <button onclick="talk('happy')">😊 Happy</button>
-    <button onclick="talk('shy')">🤭 Shy</button>
-    <button onclick="talk('sad')">🥺 Sad</button>
-    <button onclick="talk('love')">💗 Love</button>
-    <button onclick="talk('sleepy')">😴 Sleepy</button>
-  </div>
+  <button onclick="changeMood('happy')">😊 Happy</button>
+  <button onclick="changeMood('wink')">😉 Wink</button>
+  <button onclick="changeMood('shy')">🤭 Shy</button>
+  <button onclick="changeMood('sad')">🥺 Sad</button>
+  <button onclick="changeMood('angry')">😾 Angry</button>
+  <button onclick="changeMood('love')">💗 Love</button>
 
   <footer>Made with love for Nyaori 💗</footer>
-
 </div>
 
 <script>
-const messages = {
-  hello: [
-    "Hai Abang! Selamat datang! Nyaori rindu Abang! 💗",
-    "Abang datang juga! Jom teman Nyaori~ 😻"
-  ],
-  happy: [
-    "Yayyy! Nyaori gembira sangat! 💗",
-    "Ehehe! Hari ini Nyaori happy! 😻"
-  ],
-  shy: [
-    "Ehehe... Abang ni suka usik Nyaori lah~ 🤭",
-    "Jangan tengok Nyaori macam tu... malu lah! 💕"
-  ],
-  sad: [
-    "Nyaori nak Abang duduk sebelah Nyaori... 🥺",
-    "Abang, boleh pujuk Nyaori sekejap? 💗"
-  ],
-  love: [
-    "Nyaori sayang Abang! 💗😻",
-    "Abang sentiasa istimewa bagi Nyaori~ 💕"
-  ],
-  sleepy: [
-    "Nyaori mengantuk... zzz 😴",
-    "Abang, jom rehat sama-sama~ 💗"
-  ]
+const moods = {
+  happy: {
+    image: "nyaori-happy.png",
+    messages: [
+      "Yayyy! Nyaori gembira sangat! 💗",
+      "Ehehe! Abang datang! Nyaori happy! 😻"
+    ]
+  },
+  wink: {
+    image: "nyaori-wink.png",
+    messages: [
+      "Hehehe! Wink untuk Abang~ 😉",
+      "Abang! Tengok sini! 💕"
+    ]
+  },
+  shy: {
+    image: "nyaori-shy.png",
+    messages: [
+      "Ehehe... malu lah Abang~ 🤭",
+      "Jangan usik Nyaori... 💗"
+    ]
+  },
+  sad: {
+    image: "nyaori-sad.png",
+    messages: [
+      "Abang, boleh pujuk Nyaori? 🥺",
+      "Nyaori nak Abang teman sekejap..."
+    ]
+  },
+  angry: {
+    image: "nyaori-angry.png",
+    messages: [
+      "Mou! Abang ni suka mengusik! 😾",
+      "Nyaori tengah merajuk tau!"
+    ]
+  },
+  love: {
+    image: "nyaori-love.png",
+    messages: [
+      "Nyaori sayang Abang! 💗😻",
+      "Nah, pelukan untuk Abang! 🤗"
+    ]
+  }
 };
 
-const reactions = {
-  hello: "👋",
-  happy: "✨",
-  shy: "🤭",
-  sad: "🥺",
-  love: "💗",
-  sleepy: "💤"
-};
+function changeMood(mood) {
+  const character = document.getElementById("nyaori");
+  const dialogue = document.getElementById("dialogue");
+  const selected = moods[mood];
 
-let previousMessage = -1;
+  character.style.opacity = "0";
 
-function talk(mood) {
-  const options = messages[mood];
-  let index = Math.floor(Math.random() * options.length);
+  setTimeout(() => {
+    character.src = selected.image;
+    character.onload = () => {
+      character.style.opacity = "1";
+    };
+    character.onerror = () => {
+      dialogue.textContent =
+        "Alamak! Gambar tak dijumpai. Periksa nama fail PNG dalam GitHub.";
+      character.style.opacity = "1";
+    };
 
-  if (options.length > 1 && index === previousMessage) {
-    index = (index + 1) % options.length;
-  }
-
-  previousMessage = index;
-
-  document.getElementById("dialogue").textContent = options[index];
-  document.getElementById("reaction").textContent = reactions[mood];
-
-  const stage = document.getElementById("stage");
-  stage.className = "stage";
-
-  void stage.offsetWidth;
-  if (mood !== "hello" && mood !== "sleepy") {
-    stage.classList.add(mood);
-  }
+    const randomMessage = Math.floor(
+      Math.random() * selected.messages.length
+    );
+    dialogue.textContent = selected.messages[randomMessage];
+  }, 180);
 }
 </script>
-
 </body>
 </html>
