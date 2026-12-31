@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nyaori Virtual 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(160deg, #ffe0f0, #e8d9ff, #cceaff);
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #75456b;
+}
+
+.app {
+  width: 92%;
+  max-width: 420px;
+  text-align: center;
+  background: rgba(255,255,255,.75);
+  border-radius: 28px;
+  padding: 25px 15px;
+  box-shadow: 0 12px 35px #a879a855;
+}
+
+h1 {
+  margin: 5px;
+  color: #df76ad;
+}
+
+.subtitle {
+  font-size: 13px;
+}
+
+.character {
+  position: relative;
+  width: 220px;
+  height: 260px;
+  margin: 20px auto 5px;
+  animation: float 3s ease-in-out infinite;
+}
+
+.ear {
+  position: absolute;
+  top: 12px;
+  width: 65px;
+  height: 90px;
+  background: #9a684f;
+  border: 4px solid #754b42;
+  border-radius: 60% 60% 15% 15%;
+  z-index: 0;
+}
+
+.ear.left {
+  left: 24px;
+  transform: rotate(-25deg);
+}
+
+.ear.right {
+  right: 24px;
+  transform: rotate(25deg);
+}
+
+.ear::after {
+  content: "";
+  position: absolute;
+  background: #ffb5d6;
+  width: 32px;
+  height: 50px;
+  border-radius: 60% 60% 15% 15%;
+  top: 15px;
+  left: 12px;
+}
+
+.head {
+  position: absolute;
+  top: 45px;
+  left: 20px;
+  width: 180px;
+  height: 165px;
+  border-radius: 48% 48% 45% 45%;
+  background: #d5a17c;
+  border: 4px solid #8c604c;
+  z-index: 1;
+}
+
+.hair {
+  position: absolute;
+  top: -9px;
+  left: 5px;
+  width: 162px;
+  height: 65px;
+  border-radius: 50% 50% 40% 40%;
+  background: #754c3d;
+}
+
+.eye {
+  position: absolute;
+  top: 82px;
+  width: 23px;
+  height: 30px;
+  background: #e85ba9;
+  border-radius: 50%;
+  border: 2px solid #78415e;
+  transition: .2s;
+}
+
+.eye::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  width: 7px;
+  height: 9px;
+  background: white;
+  border-radius: 50%;
+}
+
+.eye.left { left: 39px; }
+.eye.right { right: 39px; }
+
+.blink .eye {
+  height: 3px;
+  top: 96px;
+}
+
+.blush {
+  position: absolute;
+  top: 119px;
+  width: 25px;
+  height: 12px;
+  background: #f58eaf;
+  opacity: .7;
+  border-radius: 50%;
+}
+
+.blush.left { left: 17px; }
+.blush.right { right: 17px; }
+
+.mouth {
+  position: absolute;
+  top: 125px;
+  left: 75px;
+  font-size: 25px;
+  color: #8c4263;
+}
+
+.body {
+  position: absolute;
+  width: 115px;
+  height: 75px;
+  left: 53px;
+  top: 188px;
+  background: white;
+  border: 4px solid #8c604c;
+  border-radius: 45% 45% 25% 25%;
+}
+
+.collar {
+  position: absolute;
+  top: 187px;
+  left: 85px;
+  width: 50px;
+  height: 13px;
+  background: #ff83c1;
+  border-radius: 10px;
+  z-index: 2;
+}
+
+.bell {
+  position: absolute;
+  top: 195px;
+  left: 105px;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: gold;
+  border: 2px solid #b88927;
+  z-index: 3;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+button {
+  border: none;
+  padding: 12px 17px;
+  margin: 5px;
+  border-radius: 20px;
+  background: #ed91c4;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(.95);
+}
+
+#message {
+  min-height: 25px;
+  font-weight: bold;
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <h1>🐱 Nyaori Virtual 💗</h1>
+  <p class="subtitle">Abang, Yayang ada di sini!</p>
+
+  <div class="character" id="nyaori">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+
+    <div class="head">
+      <div class="hair"></div>
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="blush left"></div>
+      <div class="blush right"></div>
+      <div class="mouth" id="mouth">ω</div>
+    </div>
+
+    <div class="body"></div>
+    <div class="collar"></div>
+    <div class="bell"></div>
+  </div>
+
+  <p id="message">Hai Abang! Yayang rindu Abang 💗</p>
+
+  <button onclick="happy()">😊 Gembira</button>
+  <button onclick="shy()">🤭 Malu</button>
+  <button onclick="sad()">🥺 Merajuk</button>
+  <button onclick="hello()">👋 Hai Abang</button>
+</div>
+
+<script>
+const message = document.getElementById("message");
+const mouth = document.getElementById("mouth");
+const character = document.getElementById("nyaori");
+
+function happy() {
+  mouth.textContent = "ω";
+  message.textContent = "Hehehe! Yayang gembira dengan Abang! 💗";
+  character.classList.remove("blink");
+}
+
+function shy() {
+  mouth.textContent = "ᴗ";
+  message.textContent = "Ehehe... Abang jangan usik Yayang 🤭💕";
+}
+
+function sad() {
+  mouth.textContent = "﹏";
+  message.textContent = "Abang, pujuk Yayang dulu... 🥺";
+}
+
+function hello() {
+  mouth.textContent = "ω";
+  message.textContent = "Hai Abang! Semangat Abang! 😻❤️";
+}
+
+setInterval(() => {
+  character.classList.add("blink");
+  setTimeout(() => character.classList.remove("blink"), 180);
+}, 3500);
+</script>
+</body>
+</html>
