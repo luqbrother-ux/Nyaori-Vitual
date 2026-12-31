@@ -3,59 +3,110 @@
 <html lang="ms">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nyaori Virtual 💗</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   min-height: 100vh;
-  font-family: Arial, sans-serif;
-  color: #713d61;
-  background: linear-gradient(135deg, #ffe0f0, #f5e5ff, #fff0f5);
+  padding: 20px;
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffe0f0,#f3e2ff,#fff2f8);
+  color: #85466e;
 }
 
 .container {
   width: 100%;
   max-width: 430px;
-  text-align: center;
-  background: rgba(255,255,255,0.8);
-  border: 2px solid white;
-  border-radius: 25px;
   padding: 22px;
+  text-align: center;
+  border-radius: 25px;
+  background: #ffffffdf;
   box-shadow: 0 10px 35px #d69acb66;
+  border: 2px solid white;
 }
 
-h1 {
-  margin: 5px 0;
-  color: #e477b4;
-}
+h1 { color: #e477b4; margin: 5px; }
 
-.subtitle {
-  margin-top: 5px;
-  color: #a879a1;
+.subtitle { color: #b17a9f; }
+
+.stage {
+  position: relative;
+  height: 390px;
+  margin: 12px 0;
+  overflow: hidden;
+  border-radius: 20px;
+  background: radial-gradient(#fff,#ffe8f5);
 }
 
 .character {
+  height: 100%;
   width: 100%;
-  height: 390px;
   object-fit: contain;
-  margin: 12px auto;
-  animation: floating 3s ease-in-out infinite;
+  animation: float 3s ease-in-out infinite;
   filter: drop-shadow(0 8px 10px #d88bb955);
+  transition: transform .35s, filter .35s;
 }
 
-@keyframes floating {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-11px); }
+}
+
+.stage.happy .character {
+  animation: happy 0.55s ease-in-out 2;
+}
+
+@keyframes happy {
+  0%,100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-16px) scale(1.04); }
+}
+
+.stage.shy .character {
+  animation: shy 0.7s ease-in-out 2;
+}
+
+@keyframes shy {
+  0%,100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-7px) rotate(-2deg); }
+  75% { transform: translateX(7px) rotate(2deg); }
+}
+
+.stage.sad .character {
+  animation: sad 1.2s ease-in-out 1;
+}
+
+@keyframes sad {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(12px); }
+}
+
+.stage.love .character {
+  animation: love .7s ease-in-out 2;
+}
+
+@keyframes love {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+.reaction {
+  position: absolute;
+  top: 12px;
+  right: 15px;
+  font-size: 35px;
+  animation: pop .5s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 .dialogue {
@@ -64,8 +115,8 @@ h1 {
   border-radius: 18px;
   padding: 15px;
   min-height: 65px;
-  margin: 10px 0 16px;
-  font-size: 16px;
+  margin: 12px 0;
+  line-height: 1.5;
 }
 
 button {
@@ -73,22 +124,19 @@ button {
   color: white;
   border: none;
   border-radius: 20px;
-  padding: 11px 17px;
+  padding: 11px 16px;
   margin: 5px;
   font-size: 14px;
   cursor: pointer;
-  transition: 0.2s;
 }
 
-button:hover {
-  background: #dc70ad;
-  transform: scale(1.05);
-}
+button:active { transform: scale(.94); }
+button:hover { background: #dc70ad; }
 
 footer {
+  margin-top: 16px;
   font-size: 12px;
   color: #b18aa9;
-  margin-top: 17px;
 }
 </style>
 </head>
@@ -99,56 +147,91 @@ footer {
   <h1>💗 Nyaori Virtual 💗</h1>
   <div class="subtitle">Your little virtual companion</div>
 
-  <img
-    id="nyaori"
-    class="character"
-    src="Nyaori%E2%80%99s%20Kawaii%20Pink%20Cat%20Den.png"
-    alt="Nyaori"
-  >
+  <div class="stage" id="stage">
+    <img
+      id="nyaori"
+      class="character"
+      src="Nyaori%E2%80%99s%20Kawaii%20Pink%20Cat%20Den.png"
+      alt="Nyaori"
+    >
+    <div class="reaction" id="reaction">💗</div>
+  </div>
 
   <div class="dialogue" id="dialogue">
     Hai Abang! Nyaori ada di sini~ 💗😻
   </div>
 
-  <button onclick="talk('happy')">😊 Happy</button>
-  <button onclick="talk('shy')">🤭 Shy</button>
-  <button onclick="talk('sad')">🥺 Sad</button>
-  <button onclick="talk('hello')">👋 Hello</button>
+  <div>
+    <button onclick="talk('hello')">👋 Hello</button>
+    <button onclick="talk('happy')">😊 Happy</button>
+    <button onclick="talk('shy')">🤭 Shy</button>
+    <button onclick="talk('sad')">🥺 Sad</button>
+    <button onclick="talk('love')">💗 Love</button>
+    <button onclick="talk('sleepy')">😴 Sleepy</button>
+  </div>
 
-  <br>
-
-  <button onclick="changeImage()">🖼️ Tukar Gambar</button>
-
-  <footer>
-    Made with love for Nyaori 💗
-  </footer>
+  <footer>Made with love for Nyaori 💗</footer>
 
 </div>
 
 <script>
 const messages = {
-  happy: "Yayyy! Nyaori gembira bila Abang datang! 💗😻",
-  shy: "Ehehe... Abang ni suka usik Nyaori lah~ 🤭💕",
-  sad: "Nyaori nak Abang duduk sebelah Nyaori... 🥺",
-  hello: "Hai Abang! Selamat datang! Nyaori rindu Abang! 💗"
+  hello: [
+    "Hai Abang! Selamat datang! Nyaori rindu Abang! 💗",
+    "Abang datang juga! Jom teman Nyaori~ 😻"
+  ],
+  happy: [
+    "Yayyy! Nyaori gembira sangat! 💗",
+    "Ehehe! Hari ini Nyaori happy! 😻"
+  ],
+  shy: [
+    "Ehehe... Abang ni suka usik Nyaori lah~ 🤭",
+    "Jangan tengok Nyaori macam tu... malu lah! 💕"
+  ],
+  sad: [
+    "Nyaori nak Abang duduk sebelah Nyaori... 🥺",
+    "Abang, boleh pujuk Nyaori sekejap? 💗"
+  ],
+  love: [
+    "Nyaori sayang Abang! 💗😻",
+    "Abang sentiasa istimewa bagi Nyaori~ 💕"
+  ],
+  sleepy: [
+    "Nyaori mengantuk... zzz 😴",
+    "Abang, jom rehat sama-sama~ 💗"
+  ]
 };
 
+const reactions = {
+  hello: "👋",
+  happy: "✨",
+  shy: "🤭",
+  sad: "🥺",
+  love: "💗",
+  sleepy: "💤"
+};
+
+let previousMessage = -1;
+
 function talk(mood) {
-  document.getElementById("dialogue").textContent =
-    messages[mood];
-}
+  const options = messages[mood];
+  let index = Math.floor(Math.random() * options.length);
 
-let secondImage = false;
+  if (options.length > 1 && index === previousMessage) {
+    index = (index + 1) % options.length;
+  }
 
-function changeImage() {
-  const img = document.getElementById("nyaori");
+  previousMessage = index;
 
-  if (!secondImage) {
-    img.src = "Nyaori%20Virtual%20Catgirl%20Chatroom.png";
-    secondImage = true;
-  } else {
-    img.src = "Nyaori%E2%80%99s%20Kawaii%20Pink%20Cat%20Den.png";
-    secondImage = false;
+  document.getElementById("dialogue").textContent = options[index];
+  document.getElementById("reaction").textContent = reactions[mood];
+
+  const stage = document.getElementById("stage");
+  stage.className = "stage";
+
+  void stage.offsetWidth;
+  if (mood !== "hello" && mood !== "sleepy") {
+    stage.classList.add(mood);
   }
 }
 </script>
