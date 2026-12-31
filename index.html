@@ -47,13 +47,17 @@ h1 { color: #e477b4; }
   width: 100%;
   height: 100%;
   object-fit: contain;
-  animation: float 3s ease-in-out infinite;
+  animation: nyaoriIdle 4s ease-in-out infinite;
   transition: opacity .2s;
 }
 
-@keyframes float {
-  0%,100% { transform: translateY(0); }
-  50% { transform: translateY(-9px); }
+@keyframes nyaoriIdle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translateY(-7px) rotate(1deg) scale(1.01);
+  }
 }
 
 .dialogue {
